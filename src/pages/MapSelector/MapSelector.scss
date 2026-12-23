@@ -1,0 +1,72 @@
+.map-selector {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  margin: 0;
+  font-family: Roboto, sans-serif;
+
+  &__map {
+    flex: 1;
+    width: 100%;
+  }
+
+  &__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: #fff;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  &__coords {
+    font-size: 14px;
+    color: #333;
+    font-weight: 500;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  &__error {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #fdecea;
+    color: #b71c1c;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-size: 14px;
+    z-index: 10;
+  }
+}
+
+.btn {
+  padding: 8px 18px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+
+  &--primary {
+    background: #1976d2;
+    color: #fff;
+
+    &:hover {
+      background: #1565c0;
+    }
+  }
+
+  &--secondary {
+    background: #e0e0e0;
+    color: #333;
+
+    &:hover {
+      background: #d5d5d5;
+    }
+  }
+}

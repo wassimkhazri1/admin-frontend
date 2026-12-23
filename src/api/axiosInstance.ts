@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 const API_BASE_URL = "http://localhost:3000";
 
 const axiosInstance = axios.create({
-  baseURL: process.env.REACT_APP_API_BASE_URL || API_BASE_URL,
+  baseURL: process.env.REACT_APP_API_URL || API_BASE_URL,
   timeout: 10000,
   headers: {
     "Content-Type": "application/json",
@@ -49,6 +49,10 @@ axiosInstance.interceptors.response.use(
           toast.error("Données invalides. Veuillez vérifier vos informations.");
           break;
         case 401:
+          if (error.config?.url?.includes("/auth/login")) {
+            toast.error("Mot de passe incorrect.");
+            break;
+          }
           toast.error("Session expirée. Veuillez vous reconnecter.");
           localStorage.removeItem("token");
           localStorage.removeItem("user");

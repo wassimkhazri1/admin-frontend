@@ -214,7 +214,7 @@ const ScooterDetailsDialog: React.FC<ScooterDetailsDialogProps> = ({
     const colors: Record<string, string> = {
       disponible: '#4CAF50',
       en_location: '#FF9800',
-      en_maintenance: '#F44336',
+      maintenance: '#F44336',
       hors_service: '#9E9E9E',
     };
     return colors[status] || '#666';
@@ -224,7 +224,7 @@ const ScooterDetailsDialog: React.FC<ScooterDetailsDialogProps> = ({
     const labels: Record<string, string> = {
       disponible: 'Disponible',
       en_location: 'En location',
-      en_maintenance: 'En maintenance',
+      maintenance: 'En maintenance',
       hors_service: 'Hors service',
     };
     return labels[status] || status;
@@ -489,7 +489,7 @@ const ScooterDetailsDialog: React.FC<ScooterDetailsDialogProps> = ({
                       >
                         <MenuItem value="disponible">Disponible</MenuItem>
                         <MenuItem value="en_location">En location</MenuItem>
-                        <MenuItem value="en_maintenance">En maintenance</MenuItem>
+                        <MenuItem value="maintenance">En maintenance</MenuItem>
                         <MenuItem value="hors_service">Hors service</MenuItem>
                       </Select>
                     </FormControl>

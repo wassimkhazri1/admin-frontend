@@ -381,7 +381,7 @@ const Fleet: React.FC = () => {
     const classes: Record<string, string> = {
       disponible: 'status-available',
       en_location: 'status-rented',
-      en_maintenance: 'status-maintenance',
+      maintenance: 'status-maintenance',
       hors_service: 'status-out-of-service',
     };
     return classes[status] || 'status-unknown';
@@ -391,7 +391,7 @@ const Fleet: React.FC = () => {
     const labels: Record<string, string> = {
       disponible: 'Disponible',
       en_location: 'En location',
-      en_maintenance: 'En maintenance',
+      maintenance: 'En maintenance',
       hors_service: 'Hors service',
     };
     return labels[status] || status;
@@ -556,7 +556,7 @@ const Fleet: React.FC = () => {
             <MenuItem value="all">Tous</MenuItem>
             <MenuItem value="disponible">Disponible</MenuItem>
             <MenuItem value="en_location">En location</MenuItem>
-            <MenuItem value="en_maintenance">En maintenance</MenuItem>
+            <MenuItem value="maintenance">En maintenance</MenuItem>
             <MenuItem value="hors_service">Hors service</MenuItem>
           </Select>
         </FormControl>
@@ -676,13 +676,13 @@ const Fleet: React.FC = () => {
                       </MuiMenuItem>
                       {scooter.statut !== 'en_location' && (
                         <MuiMenuItem
-                          onClick={() => handleUpdateStatus(scooter, 'en_maintenance')}
+                          onClick={() => handleUpdateStatus(scooter, 'maintenance')}
                         >
                           <BuildIcon />
                           Mettre en maintenance
                         </MuiMenuItem>
                       )}
-                      {scooter.statut === 'en_maintenance' && (
+                      {scooter.statut === 'maintenance' && (
                         <MuiMenuItem
                           onClick={() => handleUpdateStatus(scooter, 'disponible')}
                         >

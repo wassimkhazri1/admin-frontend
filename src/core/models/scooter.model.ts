@@ -5,7 +5,7 @@ export interface Scooter {
   latitude: number;
   longitude: number;
   niveau_batterie: number;
-  statut: "disponible" | "en_location" | "en_maintenance" | "hors_service";
+  statut: "disponible" | "en_location" | "maintenance" | "hors_service";
   vitesse?: number;
   temperature?: number;
   dernierMaintenance?: Date;
@@ -62,7 +62,7 @@ export interface UpdateScooterDto {
   latitude?: number;
   longitude?: number;
   niveau_batterie?: number;
-  statut?: "disponible" | "en_location" | "en_maintenance" | "hors_service";
+  statut?: "disponible" | "en_location" | "maintenance" | "hors_service";
   userId?: number;
 }
 

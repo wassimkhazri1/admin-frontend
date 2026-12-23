@@ -26,8 +26,7 @@ interface DashboardData {
   };
   charts: {
     locationsParJour: { date: string; count: number; revenus?: number }[];
-    // trottinettesPopulaires: { id: number; nom: string; nombre: number }[];
-    trottinettesPopulaires: { id: number; nombre: number }[];
+    trottinettesPopulaires: { id: number; nom: string; nombre: number }[];
     repartitionStatut: { statut: string; count: number }[];
     revenusParMois: { mois: string; revenus: number }[];
   };

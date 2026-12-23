@@ -30,7 +30,7 @@ export interface DashboardStats {
   };
   tauxUtilisation: number;
   locationsParJour: { date: string; count: number }[];
-  trottinettesPopulaires: { id: number; nombre: number }[];
+  trottinettesPopulaires: { id: number; nom: string; nombre: number }[];
 }
 
 // Alias pour compatibilité avec Angular (même structure)

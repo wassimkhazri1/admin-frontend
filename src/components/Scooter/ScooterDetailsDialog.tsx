@@ -121,32 +121,33 @@ const ScooterDetailsDialog: React.FC<ScooterDetailsDialogProps> = ({
     } catch (error) {
       console.error('Erreur lors du chargement de l\'historique:', error);
       // Données mockées si l'API n'est pas disponible
-      setHistory([
-        {
-          id: 1,
-          date: new Date('2024-01-15'),
-          type: 'routine',
-          description: 'Maintenance régulière - vérification complète',
-          cost: 45.00,
-          technician: 'Jean Dupont',
-        },
-        {
-          id: 2,
-          date: new Date('2024-01-10'),
-          type: 'repair',
-          description: 'Remplacement de la batterie',
-          cost: 120.00,
-          technician: 'Marie Martin',
-        },
-        {
-          id: 3,
-          date: new Date('2024-01-05'),
-          type: 'inspection',
-          description: 'Inspection sécurité',
-          cost: 30.00,
-          technician: 'Pierre Durand',
-        },
-      ]);
+      // setHistory([
+      //   {
+      //     id: 1,
+      //     date: new Date('2024-01-15'),
+      //     type: 'routine',
+      //     description: 'Maintenance régulière - vérification complète',
+      //     cost: 45.00,
+      //     technician: 'Jean Dupont',
+      //   },
+      //   {
+      //     id: 2,
+      //     date: new Date('2024-01-10'),
+      //     type: 'repair',
+      //     description: 'Remplacement de la batterie',
+      //     cost: 120.00,
+      //     technician: 'Marie Martin',
+      //   },
+      //   {
+      //     id: 3,
+      //     date: new Date('2024-01-05'),
+      //     type: 'inspection',
+      //     description: 'Inspection sécurité',
+      //     cost: 30.00,
+      //     technician: 'Pierre Durand',
+      //   },
+      // ]);
+      setHistory([]);
     } finally {
       setIsLoadingHistory(false);
     }
@@ -396,7 +397,7 @@ const ScooterDetailsDialog: React.FC<ScooterDetailsDialogProps> = ({
                         />
                       ) : (
                         <Typography variant="body2">
-                          {displayData?.latitude.toFixed(6)}
+                          {Number(Number(displayData?.latitude).toFixed(6))}
                         </Typography>
                       )}
                     </Grid>
@@ -414,7 +415,7 @@ const ScooterDetailsDialog: React.FC<ScooterDetailsDialogProps> = ({
                         />
                       ) : (
                         <Typography variant="body2">
-                          {displayData?.longitude.toFixed(6)}
+                          {Number(Number(displayData?.longitude).toFixed(6))}
                         </Typography>
                       )}
                     </Grid>

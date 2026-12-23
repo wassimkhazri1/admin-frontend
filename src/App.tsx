@@ -11,6 +11,9 @@ import Login from './components/auth/Login';
 import Dashboard from './components/dashboard/Dashboard';
 import Fleet from './components/Fleet/Fleet'; // Décommentez l'import
 import Users from './components/Users/Users'; // Décommentez l'import
+import Locations from './components/Locations/Locations';
+import Payments from './components/Payments/Payments';
+import Settings from './components/Settings/Settings';
 // import Users from './pages/Users/Users';
 import './App.css';
 
@@ -28,6 +31,9 @@ const AppRoutes: React.FC = () => {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/fleet" element={<Fleet />} /> {/* Ajout de la route Fleet */}
           <Route path="/users" element={<Users />} />
+          <Route path="/locations" element={<Locations />} />
+          <Route path="/payments" element={<Payments />} />
+          <Route path="/settings" element={<Settings />} />
           {/* <Route path="/users" element={<Users />} /> */}
           <Route path="/" element={<Navigate to="/dashboard" replace />} />
         </Route>
@@ -35,6 +41,7 @@ const AppRoutes: React.FC = () => {
        <Route path="/map-selector" element={<MapSelector />} />
       {/* Fallback */}
       <Route path="*" element={<Navigate to="/" replace />} />
+      
     </Routes>
   );
 };

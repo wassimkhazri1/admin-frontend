@@ -2,10 +2,8 @@
 import React, { useState, useEffect } from 'react';
 import StatsCards from './StatsCards';
 import Charts from './Charts';
-import { locationApi, trottinetteApi, userApi } from '../../api';
-import { FleetService } from '../../core/services/fleet';
+import { locationApi, trottinetteApi } from '../../api';
 import toast from 'react-hot-toast';
-import trottinetteApi1 from '../../api/trottinetteApi';
 import './Dashboard.css';
 
 interface DashboardData {
@@ -39,68 +37,45 @@ const Dashboard: React.FC = () => {
   useEffect(() => {
     const loadDashboardData = async () => {
       try {
-
-
-        const [locationsStats, trottinettesStats] = await Promise.all([
-  locationApi.getDashboardStats(),
-  trottinetteApi.getStats(),
-]);
-
-setData({
-  stats: {
-    totalTrottinettes: trottinettesStats.total || 0,
-    trottinettesDisponibles: trottinettesStats.disponible || 0,
-    totalLocations: locationsStats.totalLocations || 0,
-    locationsAujourdhui: locationsStats.locationsAujourdhui || 0,
-    locationsEnCours: locationsStats.locationsEnCours || 0,
-    chiffreAffaires: locationsStats.chiffreAffaires || { aujourdhui: 0, semaine: 0, mois: 0, total: 0 },
-    tauxUtilisation: locationsStats.tauxUtilisation || 0,
-    totalUtilisateurs: 0,
-  },
-  charts: {
-    locationsParJour: locationsStats.locationsParJour || [],
-    trottinettesPopulaires: locationsStats.trottinettesPopulaires || [],
-    repartitionStatut: /*locationsStats.repartitionStatut ||*/ [],
-    revenusParMois: /*locationsStats.revenusParMois ||*/ [],
-  },
-});
-
         // Charger toutes les données en parallèle
-        // const [locationsStats, trottinettesStats/*, usersStats*/] = await Promise.all([
-        //   locationApi.getDashboardStats(),
-        //   trottinetteApi.getStats(),
-        //   /*userApi.getUserStats(),*/
-        // ]);
+        const [locationsStats, trottinettes] = await Promise.all([
+          locationApi.getDashboardStats(),
+          trottinetteApi.getAll(),
+        ]);
 
-        // Construire les données du dashboard
-        // setData({
-        //   stats: {
-        //     totalTrottinettes: trottinettesStats.total || 0,
-        //     trottinettesDisponibles: trottinettesStats.disponible || 0,
-        //     totalLocations: locationsStats.totalLocations || 0,
-        //     locationsAujourdhui: locationsStats.locationsAujourdhui || 0,
-        //     locationsEnCours: locationsStats.locationsEnCours || 0,
-        //     chiffreAffaires: locationsStats.chiffreAffaires || {
-        //       aujourdhui: 0,
-        //       semaine: 0,
-        //       mois: 0,
-        //       total: 0,
-        //     },
-        //     tauxUtilisation: locationsStats.tauxUtilisation || 0,
-        //     totalUtilisateurs: /*usersStats.total ||*/ 0,
-        //   },
-        //   charts: {
-        //     locationsParJour: locationsStats.locationsParJour || [],
-        //     trottinettesPopulaires: /*locationsStats.trottinettesPopulaires ||*/ [],
-        //     repartitionStatut: [
-        //       { statut: 'disponible', count: trottinettesStats.disponible || 0 },
-        //       { statut: 'en_location', count: trottinettesStats.en_location || 0 },
-        //       { statut: 'maintenance', count: trottinettesStats.maintenance || 0 },
-        //      /* { statut: 'hors_service', count: trottinettesStats.hors_service || 0 },*/
-        //     ].filter(item => item.count > 0),
-        //     revenusParMois: /*locationsStats.revenusParMois ||*/ [],
-        //   },
-        // });
+        // Compter les trottinettes par statut
+        const parStatut: Record<string, number> = {};
+        trottinettes.forEach((t) => {
+          parStatut[t.statut] = (parStatut[t.statut] || 0) + 1;
+        });
+
+        setData({
+          stats: {
+            totalTrottinettes: trottinettes.length,
+            trottinettesDisponibles: parStatut.disponible || 0,
+            totalLocations: locationsStats.totalLocations || 0,
+            locationsAujourdhui: locationsStats.locationsAujourdhui || 0,
+            locationsEnCours: locationsStats.locationsEnCours || 0,
+            chiffreAffaires: locationsStats.chiffreAffaires || {
+              aujourdhui: 0,
+              semaine: 0,
+              mois: 0,
+              total: 0,
+            },
+            tauxUtilisation: locationsStats.tauxUtilisation || 0,
+            totalUtilisateurs: 0,
+          },
+          charts: {
+            locationsParJour: locationsStats.locationsParJour || [],
+            trottinettesPopulaires: locationsStats.trottinettesPopulaires || [],
+            repartitionStatut: Object.entries(parStatut).map(
+              ([statut, count]) => ({ statut, count }),
+            ),
+                revenusParMois:
+      (locationsStats as { revenusParMois?: { mois: string; revenus: number }[] })
+        .revenusParMois || [],
+          },
+        });
       } catch (error) {
         console.error('Erreur chargement dashboard:', error);
         toast.error('Erreur lors du chargement du tableau de bord');

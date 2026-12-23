@@ -174,3 +174,22 @@
     grid-template-columns: 1fr;
   }
 }
+
+.dashboard-container .stat-card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.dashboard-container .stat-card h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: #888;
+}
+
+.dashboard-container .stat-number {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}

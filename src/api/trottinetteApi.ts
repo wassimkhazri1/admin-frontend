@@ -21,7 +21,7 @@ export interface TrottinetteRequest {
   latitude: number;
   longitude: number;
   niveau_batterie?: number;
-  statut?: string;
+  statut?: Trottinette["statut"];
 }
 
 const trottinetteApi = {

@@ -15,6 +15,7 @@ import Locations from './components/Locations/Locations';
 import Payments from './components/Payments/Payments';
 import Settings from './components/Settings/Settings';
 // import Users from './pages/Users/Users';
+import Profile from './components/Profile/Profile';
 import './App.css';
 
 const AppRoutes: React.FC = () => {
@@ -33,6 +34,7 @@ const AppRoutes: React.FC = () => {
           <Route path="/users" element={<Users />} />
           <Route path="/locations" element={<Locations />} />
           <Route path="/payments" element={<Payments />} />
+          <Route path="/profile" element={<Profile />} />
           <Route path="/settings" element={<Settings />} />
           {/* <Route path="/users" element={<Users />} /> */}
           <Route path="/" element={<Navigate to="/dashboard" replace />} />

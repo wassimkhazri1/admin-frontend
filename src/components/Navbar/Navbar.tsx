@@ -1,6 +1,8 @@
 // src/components/Navbar/Navbar.tsx
 import React, { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
+import Notifications from './Notifications';
+import useClickOutside from '../../hooks/useClickOutside';
 import './Navbar.css';
 
 interface NavbarProps {
@@ -20,6 +22,7 @@ const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { logout } = useAuth();
+  const menuRef = useClickOutside(showUserMenu, () => setShowUserMenu(false));
 
   const getUserInitials = (): string => {
     if (!user) return 'U';
@@ -48,11 +51,9 @@ const Navbar: React.FC<NavbarProps> = ({
 
       <div className="header-right">
         {/* Notifications */}
-        <button className="notification-btn" aria-label="Notifications">
-          <span className="notification-icon">🔔</span>
-          <span className="notification-badge">3</span>
-        </button>
+        <Notifications />
 
+        <div ref={menuRef}>
         {/* Profil utilisateur */}
         <div 
           className="user-profile" 
@@ -71,7 +72,10 @@ const Navbar: React.FC<NavbarProps> = ({
               <span>{user?.prenom} {user?.nom}</span>
             </div>
             <div className="dropdown-divider" />
-            <div className="dropdown-item" onClick={() => onNavigate('/profile')}>
+            <div className="dropdown-item" onClick={() => {
+              setShowUserMenu(false);
+              onNavigate('/profile');
+            }}>
               <span>⚙️</span>
               <span>Profil</span>
             </div>
@@ -81,6 +85,7 @@ const Navbar: React.FC<NavbarProps> = ({
             </div>
           </div>
         )}
+        </div>
       </div>
     </header>
   );
